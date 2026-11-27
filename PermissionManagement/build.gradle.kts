@@ -1,8 +1,9 @@
 import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
+
 plugins {
-    id("com.android.library")
-    id("org.jetbrains.kotlin.android")
-    id("com.vanniktech.maven.publish") version "0.35.0"
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.vanniktech.publish)
+    id("signing")
 }
 
 group = "io.github.aziztinwala"
@@ -10,7 +11,7 @@ version = "1.0.0"
 
 android {
     namespace = "com.saifee.permissionmanagement"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 24
@@ -36,12 +37,12 @@ android {
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation("androidx.appcompat:appcompat:1.7.1")
-    implementation("com.google.android.material:material:1.13.0")
-    testImplementation("junit:junit:4.13.2")
-    androidTestImplementation("androidx.test.ext:junit:1.3.0")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
 }
 
 mavenPublishing {

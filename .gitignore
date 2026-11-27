@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Secret keys and signing files
+*.gpg
+*.asc
+secret-keyring.gpg
+
